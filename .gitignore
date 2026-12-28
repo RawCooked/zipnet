@@ -13,3 +13,4 @@ models/*.log
 site/
 docs/results_run.log
 !data/human_times.jsonl
+docs/paper.html

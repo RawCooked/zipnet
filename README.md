@@ -39,7 +39,8 @@ Test grids never used for training or tuning, 1,000 per size. Compiled DFS with 
 **Me against the bot (duel mode):** I won 0 of 5. 5×5: 3 duels, my median 27.5 s (best 5.1 s) vs the bot's 0.56 s; 7×7: 2 duels, my median 36.0 s (best 24.4 s) vs the bot's 1.01 s.
 <!--/RESULTS-->
 
-Full tables, the arena and the training log: [`docs/RESULTS.md`](docs/RESULTS.md). Every number above is
+Short paper (3 pages, PDF): [`docs/PAPER.pdf`](docs/PAPER.pdf). Full tables, the arena and the training log:
+[`docs/RESULTS.md`](docs/RESULTS.md). Every number above is
 written by `python scripts/results.py`, which reruns everything.
 
 ![search nodes and time by grid size](docs/figures/benchmark.png)
@@ -175,6 +176,7 @@ python scripts/make_data.py                       # train / validation / test gr
 python scripts/train_net.py                       # PathNet, about 5 min on a GPU
 python scripts/train_digits.py                    # digit reader, about 10 min
 python scripts/results.py                         # every table and figure in this README
+python scripts/build_paper.py                     # docs/PAPER.pdf, numbers read from the same results
 python -m pytest -q tests                         # tests (also run by CI on CPU)
 python scripts/build_pages.py                     # static version (site/), deployed by .github/workflows/pages.yml
 ```
