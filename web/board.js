@@ -3,14 +3,14 @@
 "use strict";
 
 const THEME = {
-  cell: "#f3f4fa",
-  line: "#d9dcea",
-  ink: "#1e2240",
+  cell: "#fbf7f2",
+  line: "#e6ded4",
+  ink: "#1f2328",
   dotText: "#ffffff",
-  path: ["#14b8a6", "#6366f1", "#ec4899"],
-  heat: "245, 158, 11",
-  search: "#0ea5e9",
-  dead: "239, 68, 68",
+  path: ["#ff8a4c", "#ef5a2f", "#b83a5e"],
+  heat: "239, 90, 47",
+  search: "#111214",
+  dead: "139, 142, 148",
 };
 
 function lerpColor(stops, t) {

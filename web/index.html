@@ -9,9 +9,14 @@
 <body>
 <header>
   <div class="logo"><b>Filament</b></div>
-  <span style="color:var(--muted)">one line, every cell, numbers in order</span>
-  <nav><a href="index.html">Play</a><a href="arena.html">Arena</a><a href="duel.html">Duel</a></nav>
+  <span class="tag">by ZipNet</span>
+  <nav><a href="index.html" class="here">Play</a><a href="arena.html">Arena</a><a href="duel.html">Duel</a></nav>
 </header>
+<div class="hero">
+  <div class="over">Puzzle · one line</div>
+  <h1>Fill every cell.<br><em>Numbers in order.</em></h1>
+  <p>Start on 1, pass the numbers in order, end on the last one, visit each cell once and never cross a wall.</p>
+</div>
 <main>
   <section class="card">
     <div class="bar">
@@ -29,13 +34,13 @@
       <canvas id="board"></canvas>
       <div class="win" id="win">
         <svg class="knot" viewBox="0 0 100 100" aria-hidden="true">
-          <defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#14b8a6"/>
-            <stop offset=".5" stop-color="#a5b4fc"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+          <defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#ff8a4c"/>
+            <stop offset=".5" stop-color="#ef5a2f"/><stop offset="1" stop-color="#b83a5e"/></linearGradient></defs>
           <path d="M20 30 H80 V50 H20 V70 H80" fill="none" stroke="url(#kg)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <h2 id="winTitle">Threaded!</h2>
         <div class="big" id="winTime">0:00.00</div>
-        <div id="winMeta" style="color:#c7d2fe;margin-top:6px"></div>
+        <div id="winMeta" class="sub"></div>
         <button id="again" class="primary" style="margin-top:16px">Next grid</button>
       </div>
     </div>
@@ -51,9 +56,9 @@
     </ul>
     <div class="note" id="note"></div>
     <div class="legend">
-      <div><span class="sw" style="background:#f59e0b"></span>network: likely edges</div>
-      <div><span class="sw" style="background:#0ea5e9"></span>search: current branch</div>
-      <div><span class="sw" style="background:#ef4444"></span>search: abandoned branch</div>
+      <div><span class="sw" style="background:#ef5a2f;opacity:.6"></span>network: likely edges</div>
+      <div><span class="sw" style="background:#111214"></span>search: current branch</div>
+      <div><span class="sw" style="background:#8b8e94"></span>search: abandoned branch</div>
     </div>
     <div class="legend" id="botinfo">Play with the mouse, a finger or the arrow keys. Drag back to undo a step.</div>
   </aside>

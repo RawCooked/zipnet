@@ -214,6 +214,17 @@ def readme_results(b, bot):
                   f"(longest streak {streak(bot)}), whole grid read exactly {sum(ve)} / {len(ve)} times, "
                   f"screenshot-to-confirmed-win {np.median(e2e) / 1000:.2f} s median, "
                   f"{np.percentile(e2e, 95) / 1000:.2f} s p95 (sizes 5×5–10×10, most of it is the mouse)."]
+    f = ROOT / "data" / "human_times.jsonl"
+    duels = [json.loads(l) for l in open(f)] if f.exists() else []
+    duels = [r for r in duels if r.get("mode") == "duel" and r.get("bot_seconds") is not None]
+    if duels:
+        per = []
+        for n in sorted({r["size"] for r in duels}):
+            x = [r for r in duels if r["size"] == n]
+            per.append(f"{n}×{n}: {len(x)} duels, my median {statistics.median(r['seconds'] for r in x):.1f} s "
+                       f"(best {min(r['seconds'] for r in x):.1f} s) vs the bot's {statistics.median(r['bot_seconds'] for r in x):.2f} s")
+        won = sum(r["seconds"] < r["bot_seconds"] for r in duels)
+        lines += ["", f"**Me against the bot (duel mode):** I won {won} of {len(duels)}. " + "; ".join(per) + "."]
     return "\n".join(lines)
 
 
@@ -278,7 +289,7 @@ mean counts a DNF at the time it took to hit the node budget, which flatters the
 
 {bot_table(bot)}
 
-Random sizes 5×5 to 10×10, fresh grids (seeds disjoint from training and test), headless Chromium 1000×760.
+Random sizes 5×5 to 10×10, fresh grids (seeds disjoint from training and test), headless Chromium 1000×900.
 
 {first_try()}
 

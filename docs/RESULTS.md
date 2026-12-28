@@ -71,19 +71,22 @@ Whole-grid reading exact (every number, every wall): 100 / 100 = 100.0 %.
 
 | Stage | median ms | p95 ms |
 |---|---:|---:|
-| See (screenshot + vision) | 132 | 154 |
-| Think (network, CPU) | 1.35 | 2.06 |
-| Search (DFS) | 0.16 | 10.3 |
-| Play (mouse) | 1082 | 1684 |
-| End to end | 1312 | 1962 |
+| See (screenshot + vision) | 149 | 181 |
+| Think (network, CPU) | 1.35 | 2.45 |
+| Search (DFS) | 0.16 | 13.1 |
+| Play (mouse) | 1072 | 1683 |
+| End to end | 1342 | 1994 |
 
-Random sizes 5×5 to 10×10, fresh grids (seeds disjoint from training and test), headless Chromium 1000×760.
+Random sizes 5×5 to 10×10, fresh grids (seeds disjoint from training and test), headless Chromium 1000×900.
 
 **First 100-game run, before a vision fix:** 91 / 100 won. Every loss was a clean stop by the vision, never a wrong move: VisionError: cells are not square. The anti-aliased edge of a vertical wall was taken for an extra grid line. The grid size is now found by testing every size and keeping the largest whose evenly spaced lines are all present. The lost grids then read correctly, and the run above is a fresh one on new grids (`docs/bot_runs_first_try.jsonl` keeps the old log).
 
 ## 4. Human vs bot (duel mode)
 
-No duel played yet. Run `python -m zipnet.duel`; this table fills itself from data/human_times.jsonl.
+| Size | Duels | Human best | Human median | Bot median | Human backtracks, median |
+|---|---:|---:|---:|---:|---:|
+| 5×5 | 3 | 5.13 s | 27.53 s | 0.56 s | 25 |
+| 7×7 | 2 | 24.36 s | 35.99 s | 1.01 s | 40 |
 
 ## 5. Training
 

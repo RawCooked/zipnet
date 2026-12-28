@@ -1,6 +1,6 @@
 """The bot's eyes: from a screenshot (pixels only) to a puzzle.
 
-1. Board: the largest connected light region of the screenshot.
+1. Board: the largest light region that does not touch the screenshot edge and holds a grid.
 2. Grid size: the largest n whose n - 1 evenly spaced grid lines are all visible (grey line or wall).
 3. Walls: thick dark pixels along each inner cell border.
 4. Dots: a dark ring around the cell centre.
@@ -61,15 +61,29 @@ def find_board(img: np.ndarray) -> Geometry:
     if n == 0:
         raise VisionError("no light board region in the screenshot")
     sizes = ndimage.sum(light, lab, range(1, n + 1))
-    k = int(np.argmax(sizes)) + 1
-    ys, xs = np.nonzero(lab == k)
-    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
-    W, H = x1 - x0, y1 - y0
-    if x0 == 0 or y0 == 0 or x1 == img.shape[1] or y1 == img.shape[0]:
-        raise VisionError("the board touches the edge of the screenshot: it is cut off, enlarge the window")
-    if W < 80 or H < 80:
-        raise VisionError(f"board region too small ({W}x{H} px)")
-    sub = img[y0:y1, x0:x1]
+    # The page background is light too: try light regions from the largest down, skip the ones that touch the
+    # screenshot edge (the background), and keep the first one that holds an evenly spaced grid.
+    problems = []
+    for k in np.argsort(sizes)[::-1][:6] + 1:
+        ys, xs = np.nonzero(lab == k)
+        y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        W, H = x1 - x0, y1 - y0
+        if W < 80 or H < 80:
+            break
+        if x0 == 0 or y0 == 0 or x1 == img.shape[1] or y1 == img.shape[0]:
+            problems.append("a light region touches the screenshot edge (background, or a board cut off: enlarge the window)")
+            continue
+        if not 0.8 < W / H < 1.25:
+            continue
+        try:
+            return _grid(img, x0, y0, W, H)
+        except VisionError as e:
+            problems.append(str(e))
+    raise VisionError("no board found: " + ("; ".join(problems) or "no large light region"))
+
+
+def _grid(img, x0, y0, W, H) -> Geometry:
+    sub = img[y0:y0 + H, x0:x0 + W]
     m = sub.mean(axis=2)
     sat = sub.max(axis=2) - sub.min(axis=2)
     # A grid line shows either its thin grey colour or, where a wall sits on it, dark wall pixels.

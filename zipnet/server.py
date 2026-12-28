@@ -94,11 +94,14 @@ class Handler(SimpleHTTPRequestHandler):
 
     def _json(self, obj, code=200):
         b = json.dumps(obj).encode()
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json")
-        self.send_header("Content-Length", str(len(b)))
-        self.end_headers()
-        self.wfile.write(b)
+        try:
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(b)))
+            self.end_headers()
+            self.wfile.write(b)
+        except (BrokenPipeError, ConnectionResetError):
+            pass                       # the page moved on (new grid, reload) before the answer arrived
 
     def _body(self):
         n = int(self.headers.get("Content-Length") or 0)

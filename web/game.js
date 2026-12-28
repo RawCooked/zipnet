@@ -188,6 +188,7 @@ if ($("board") && !window.DUEL) {
           }
           for (const d of dead) d.alpha *= 0.93;
           while (dead.length && dead[0].alpha < 0.03) dead.shift();
+          if (dead.length > 40) dead.splice(0, dead.length - 40);   // a fast replay can retreat thousands of times per frame
           b.draw();
           if (k < trace.length) requestAnimationFrame(frame);
           else setTimeout(() => { b.search = null; b.draw(); done(); }, 150);

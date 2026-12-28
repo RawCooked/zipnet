@@ -8,16 +8,21 @@
 <style>
   .vs { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
   .clock { font: 800 34px/1 "DejaVu Sans Mono", monospace; }
-  .who { font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: 13px; }
+  .who { font-weight: 900; font-size: 16px; letter-spacing: -.4px; }
   .result { font-size: 18px; font-weight: 700; min-height: 26px; margin-top: 8px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><b>Duel</b></div>
-  <span style="color:var(--muted)">you and ZipNet, same unseen grid, clocks start when it appears</span>
-  <nav><a href="index.html">Play</a><a href="arena.html">Arena</a><a href="duel.html">Duel</a></nav>
+  <div class="logo"><b>Filament</b></div>
+  <span class="tag">by ZipNet</span>
+  <nav><a href="index.html">Play</a><a href="arena.html">Arena</a><a href="duel.html" class="here">Duel</a></nav>
 </header>
+<div class="hero">
+  <div class="over">Duel</div>
+  <h1>You against <em>ZipNet.</em></h1>
+  <p>Same fresh grid for both. The clocks start the moment it appears.</p>
+</div>
 <main>
   <section class="card">
     <div class="bar">
@@ -34,7 +39,7 @@
       </div>
       <div>
         <div class="bar"><span class="who">ZipNet bot</span><span class="clock" id="bclock" style="margin-left:auto">0:00.00</span></div>
-        <canvas id="bot"></canvas>
+        <div class="stage"><canvas id="bot"></canvas></div>
         <div class="meta"><span id="bstate">waiting</span></div>
       </div>
     </div>

@@ -34,7 +34,9 @@ Test grids never used for training or tuning, 1,000 per size. Compiled DFS with 
 | 9×9 (unseen size) | 8,258 / 7,086 / **90** | 38 % | 6.42 / **1.88** | 176 / **21.5** |
 | 10×10 (unseen size) | 43,686 / 42,538 / **491** | 18 % | 47.6 / **2.83** | 2641 / **218** |
 
-**Bot, pixels in, mouse out:** 100 / 100 games won (longest streak 100), whole grid read exactly 100 / 100 times, screenshot-to-confirmed-win 1.31 s median, 1.96 s p95 (sizes 5×5–10×10, most of it is the mouse).
+**Bot, pixels in, mouse out:** 100 / 100 games won (longest streak 100), whole grid read exactly 100 / 100 times, screenshot-to-confirmed-win 1.34 s median, 1.99 s p95 (sizes 5×5–10×10, most of it is the mouse).
+
+**Me against the bot (duel mode):** I won 0 of 5. 5×5: 3 duels, my median 27.5 s (best 5.1 s) vs the bot's 0.56 s; 7×7: 2 duels, my median 36.0 s (best 24.4 s) vs the bot's 1.01 s.
 <!--/RESULTS-->
 
 Full tables, the arena and the training log: [`docs/RESULTS.md`](docs/RESULTS.md). Every number above is
@@ -163,8 +165,8 @@ Each cell: solve rate · median states expanded · median time · peak extra mem
   set drew boxes instead of numbers; the game server forked worker processes next to Playwright's threads
   and could hang on exit (now `spawn`); the first arena run charged the network for loading ONNX Runtime in
   every fresh process.
-- **Not done:** the optional GNN comparison, and a human baseline (the duel mode is ready; the table fills
-  itself from real duels).
+- **Not done:** the optional GNN comparison. The human baseline is only a handful of my own duels so far;
+  the table in `docs/RESULTS.md` grows by itself with every duel played.
 
 ## Run everything
 

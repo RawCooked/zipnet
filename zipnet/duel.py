@@ -32,7 +32,7 @@ def main(argv=None):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=not a.bot_window)
-        ctx = browser.new_context(viewport={"width": 1000, "height": 760}, device_scale_factor=1)
+        ctx = browser.new_context(viewport={"width": 1000, "height": 900}, device_scale_factor=1)
         ctx.route("**/*", lambda r: r.continue_() if (urlparse(r.request.url).hostname or "") in ALLOWED_HOSTS else r.abort())
         page = ctx.new_page()
         bot = Bot(page, demo=a.slow_bot)

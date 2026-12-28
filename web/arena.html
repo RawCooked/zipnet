@@ -8,15 +8,20 @@
 </head>
 <body>
 <header>
-  <div class="logo"><b>Arena</b></div>
-  <span style="color:var(--muted)">the same grid, explored by 2 to 4 algorithms at the same pace</span>
-  <nav><a href="index.html">Play</a><a href="arena.html">Arena</a><a href="duel.html">Duel</a></nav>
+  <div class="logo"><b>Filament</b></div>
+  <span class="tag">by ZipNet</span>
+  <nav><a href="index.html">Play</a><a href="arena.html" class="here">Arena</a><a href="duel.html">Duel</a></nav>
 </header>
+<div class="hero">
+  <div class="over">Algorithm arena</div>
+  <h1>Same grid.<br><em>Different searches.</em></h1>
+  <p>Pick 2 to 4 algorithms. They expand states at the same pace, so the board that keeps going is the one doing more work.</p>
+</div>
 <main style="flex-direction:column">
   <section class="card" style="width:100%">
     <div class="bar">
       <select id="size"><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select>
-      <label style="color:var(--muted)">seed <input id="seed" value="3" size="6" style="background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px"></label>
+      <label style="color:var(--ink2);font-size:14px">seed <input id="seed" value="3" class="field"></label>
       <button id="rnd">Random grid</button>
       <button id="run" class="primary">Run</button>
       <span id="msg" class="note" style="margin:0"></span>
@@ -51,7 +56,7 @@ async function run() {
   const host = $("boards"); host.innerHTML = "";
   const views = r.results.map(res => {
     const d = document.createElement("div"); d.className = "mini";
-    d.innerHTML = `<div class="name">${res.name}</div><canvas></canvas><div class="stat"></div>`;
+    d.innerHTML = `<div class="name">${res.name}</div><div class="stage"><canvas></canvas></div><div class="stat"></div>`;
     host.appendChild(d);
     const b = new Board(d.querySelector("canvas"), 260);
     b.setPuzzle(r.puzzle);
@@ -68,7 +73,7 @@ async function run() {
     let busy = false;
     for (const v of views) {
       const n = v.res.heads.length, i = Math.min(Math.floor(k), n) - 1;
-      if (i < 0) continue;
+      if (i < 0) { busy = true; continue; }
       const finished = Math.floor(k) >= n;
       if (!finished) {
         busy = true;
@@ -89,7 +94,7 @@ async function run() {
       v.stat.innerHTML = `${shown.toLocaleString()} / ${v.res.states.toLocaleString()} states${more}<br>` +
         `${tag} · ${v.res.ms.toFixed(1)} ms · peak ${v.res.peak.toLocaleString()} stored`;
     }
-    if (busy) requestAnimationFrame(frame);
+    if (busy) setTimeout(frame, 16);
   };
   frame();
 }

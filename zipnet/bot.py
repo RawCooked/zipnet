@@ -176,7 +176,7 @@ def main(argv=None):
     rows, wins, streak = [], 0, 0
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=a.headless or not (a.demo or a.headed))
-        kw = {"viewport": {"width": 1000, "height": 760}, "device_scale_factor": 1}
+        kw = {"viewport": {"width": 1000, "height": 900}, "device_scale_factor": 1}
         if a.record:
             (ROOT / "recordings").mkdir(exist_ok=True)
             kw["record_video_dir"] = str(ROOT / "recordings")

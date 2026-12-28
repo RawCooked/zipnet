@@ -75,15 +75,15 @@
     if (!rows.length) return;
     const max = Math.max(...rows.map(r => Math.max(r.seconds, r.bot_seconds || 0))) * 1.1;
     const x = i => 30 + (W - 40) * (rows.length === 1 ? 0.5 : i / (rows.length - 1)), y = v => H - 20 - (H - 30) * v / max;
-    g.strokeStyle = "#2c3260"; g.beginPath(); g.moveTo(30, 10); g.lineTo(30, H - 20); g.lineTo(W - 10, H - 20); g.stroke();
-    g.fillStyle = "#9aa0c3"; g.font = "11px DejaVu Sans"; g.fillText(`${max.toFixed(0)} s`, 0, 14); g.fillText("attempt →", W - 70, H - 5);
-    for (const [key, col] of [["seconds", "#14b8a6"], ["bot_seconds", "#ec4899"]]) {
+    g.strokeStyle = "#ece7e1"; g.beginPath(); g.moveTo(30, 10); g.lineTo(30, H - 20); g.lineTo(W - 10, H - 20); g.stroke();
+    g.fillStyle = "#8b8e94"; g.font = "11px DejaVu Sans"; g.fillText(`${max.toFixed(0)} s`, 0, 14); g.fillText("attempt →", W - 70, H - 5);
+    for (const [key, col] of [["seconds", "#ef5a2f"], ["bot_seconds", "#1f2328"]]) {
       g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2; g.beginPath();
       rows.forEach((r, i) => { if (r[key] == null) return; i ? g.lineTo(x(i), y(r[key])) : g.moveTo(x(i), y(r[key])); });
       g.stroke();
       rows.forEach((r, i) => { if (r[key] != null) { g.beginPath(); g.arc(x(i), y(r[key]), 3, 0, 7); g.fill(); } });
     }
-    g.fillStyle = "#14b8a6"; g.fillText("you", 40, 22); g.fillStyle = "#ec4899"; g.fillText("bot", 70, 22);
+    g.fillStyle = "#ef5a2f"; g.fillText("you", 40, 22); g.fillStyle = "#1f2328"; g.fillText("bot", 70, 22);
   }
 
   $("start").onclick = start;
