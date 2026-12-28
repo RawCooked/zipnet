@@ -22,11 +22,13 @@ def main(argv=None):
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--bot-window", action="store_true", help="show the bot's own page too")
     ap.add_argument("--slow-bot", action="store_true", help="the bot plays in demo pace (handicap)")
+    ap.add_argument("--no-browser", action="store_true", help="do not open the duel page automatically")
     a = ap.parse_args(argv)
     httpd = serve(a.port)
     base = f"http://127.0.0.1:{httpd.server_address[1]}/"
     print(f"Duel page: {base}duel.html  (Ctrl+C to stop)")
-    webbrowser.open(base + "duel.html")
+    if not a.no_browser:
+        webbrowser.open(base + "duel.html")
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=not a.bot_window)
