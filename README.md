@@ -46,13 +46,13 @@ written by `python scripts/results.py`, which reruns everything.
 
 ```mermaid
 flowchart LR
-    A[Screenshot<br/>PNG pixels] --> B[See<br/>classic image processing:<br/>board, grid lines, walls, dots]
-    B --> C[Digit CNN<br/>reads each dot<br/>checks 1..K]
-    C --> D[Think<br/>PathNet, one pass:<br/>P(right), P(down) per cell]
-    D --> E[Search<br/>compiled DFS + flood-fill cuts,<br/>branches tried by probability]
-    E --> F[Independent checker]
-    F --> G[Play<br/>page.mouse drags the path]
-    G --> H[Screenshot again:<br/>every cell filled?]
+    A["Screenshot<br/>PNG pixels"] --> B["See<br/>classic image processing:<br/>board, grid lines, walls, dots"]
+    B --> C["Digit CNN<br/>reads each dot<br/>checks 1..K"]
+    C --> D["Think<br/>PathNet, one pass:<br/>P(right), P(down) per cell"]
+    D --> E["Search<br/>compiled DFS + flood-fill cuts,<br/>branches tried by probability"]
+    E --> F["Independent checker"]
+    F --> G["Play<br/>page.mouse drags the path"]
+    G --> H["Screenshot again:<br/>every cell filled?"]
 ```
 
 **The puzzle.** On an N×N grid, draw one path through side-adjacent cells that starts on 1, meets the
