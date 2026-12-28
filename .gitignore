@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+!data/.gitkeep
+models/*.pt
+models/*_quick*
+tests/fixtures/
+recordings/
+.pytest_cache/
+*.egg-info/
