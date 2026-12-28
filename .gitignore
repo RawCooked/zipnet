@@ -11,3 +11,4 @@ recordings/
 *.egg-info/
 models/*.log
 site/
+docs/results_run.log
