@@ -33,6 +33,7 @@
     Each algorithm stops after 5 s or 1,000,000 stored states (DNF). Only the first 6,000 expanded states are replayed.</p>
 </main>
 <script src="board.js"></script>
+<!--STATIC-->
 <script>
 "use strict";
 const ALGOS = [["bfs", "BFS"], ["dijkstra", "Dijkstra"], ["bellman_ford", "Bellman-Ford"], ["astar_fifo", "A* (ties oldest)"],
@@ -50,7 +51,9 @@ async function run() {
   const algos = [...document.querySelectorAll("#algos input:checked")].map(x => x.value);
   if (algos.length < 2 || algos.length > 4) { $("msg").textContent = "Pick 2 to 4 algorithms."; return; }
   $("msg").textContent = "running…";
-  const r = await (await fetch(`/api/arena?size=${$("size").value}&seed=${$("seed").value}&algos=${algos.join(",")}`)).json();
+  const r = window.runArenaLocal                  // static version: the algorithms run in this page
+    ? await runArenaLocal(+$("size").value, +$("seed").value, algos)
+    : await (await fetch(`/api/arena?size=${$("size").value}&seed=${$("seed").value}&algos=${algos.join(",")}`)).json();
   if (r.error) { $("msg").textContent = r.error; return; }
   $("msg").textContent = "";
   const host = $("boards"); host.innerHTML = "";

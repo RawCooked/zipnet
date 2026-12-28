@@ -4,6 +4,9 @@
 
 ![ZipNet solving a 10×10 grid: it reads the screen, the network lights up the likely path, the search explores and backtracks, then the mouse draws the answer](docs/figures/demo.gif)
 
+**Try it in your browser, nothing to install:** [play](https://rawcooked.github.io/zipnet/) ·
+[race the algorithms](https://rawcooked.github.io/zipnet/arena.html) (BFS, Dijkstra, A\*, DFS, ZipNet, live in the page).
+
 ZipNet plays a "draw one line through every cell, numbers in order" puzzle on **its own local copy of the
 game**. It takes a screenshot, reads the grid from pixels, asks a neural network where the path probably
 goes, lets a depth-first search prove the answer, and draws it with the real mouse. The network only
@@ -17,8 +20,9 @@ python -m zipnet.server              # or play yourself: http://127.0.0.1:8765/
 ```
 
 No GPU needed: both networks run on the CPU with ONNX Runtime, and their weights are in `models/`.
-**Paper (3 pages): [`docs/PAPER.pdf`](docs/PAPER.pdf).** A short video is in [`docs/demo.mp4`](docs/demo.mp4). A static version, where the network runs in the
-browser with ONNX Runtime Web, is built by `scripts/build_pages.py` for GitHub Pages.
+**Paper (3 pages): [`docs/PAPER.pdf`](docs/PAPER.pdf).** A short video is in [`docs/demo.mp4`](docs/demo.mp4). The browser version (GitHub Pages) runs the network with ONNX
+Runtime Web and a JavaScript port of the solver and of the arena; there the bot reads the grid from memory, while the
+Playwright bot reads pixels.
 
 ## Results
 

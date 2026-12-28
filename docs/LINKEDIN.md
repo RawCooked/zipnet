@@ -35,7 +35,8 @@ Les chiffres (6 000 grilles de test).
 Le duel.
 Le bot a gagné 100 parties d'affilée. Je l'ai affronté : 0 sur 5. Mon meilleur 5×5 : 5,1 s. Le sien : 0,56 s.
 
-Code, chiffres et scripts : https://github.com/RawCooked/zipnet
+Essaie-le et fais la course aux algorithmes dans ton navigateur : https://rawcooked.github.io/zipnet/arena.html
+Code, papier et chiffres : https://github.com/RawCooked/zipnet
 
 ## English
 
@@ -54,4 +55,5 @@ What I measured on 6,000 test grids:
 
 The network only decides which branch to try first. The search still guarantees the answer.
 
-Code, numbers and the scripts that produce them: https://github.com/RawCooked/zipnet
+Race the algorithms in your browser: https://rawcooked.github.io/zipnet/arena.html
+Code, paper and numbers: https://github.com/RawCooked/zipnet
