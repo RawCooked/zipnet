@@ -38,10 +38,10 @@ def nodes_and_time(b):
         ax.set_yscale("log")
         ax.set_xticks(x, [f"{s}×{s}" for s in x])
         ax.axvspan(4.5, 7.5, color="#e9f1fb", zorder=0)
-        ax.text(6, ax.get_ylim()[1] * 0.6, "sizes seen in training", ha="center", color=MUTED, fontsize=9)
+        ax.text(6, ax.get_ylim()[0] * 1.4, "sizes seen in training", ha="center", color=MUTED, fontsize=9)
         ax.set_ylabel(lab)
         grid(ax)
-    axs[0].legend(frameon=False, loc="upper left")
+    axs[0].legend(frameon=False, loc="lower right")
     axs[0].set_title("Work: nodes the DFS expands (band: median to p95)", loc="left", color=INK, fontsize=12)
     axs[1].set_title("Wall-clock time, one CPU thread", loc="left", color=INK, fontsize=12)
     fig.tight_layout()
@@ -74,7 +74,10 @@ def arena(a):
     sizes = sorted(a["sizes"], key=int)
     keys = [k for k in ALGOS if any(k in a["sizes"][s] for s in sizes)]
     fig, ax = plt.subplots(figsize=(11, 5.2))
-    cmap = plt.get_cmap("tab20")
+    colour = {"bfs": "#c9c7c0", "dijkstra": "#b0aea6", "bellman_ford": "#97958d", "astar_fifo": "#e8b27a",
+              "astar_lifo": "#d9893d", "astar_random": "#f0cfa6", "astar_deadend_fifo": "#e07a7a",
+              "astar_deadend_lifo": "#c44d4d", "dfs": "#b9a6d6", "dfs_prune": "#8c74b8", "dfs_warnsdorff": "#5e4a8c",
+              "dfs_network": "#2a78d6"}
     for i, k in enumerate(keys):
         xs = [int(s) for s in sizes if k in a["sizes"][s] and a["sizes"][s][k]["solved"] > 0]
         ys = [a["sizes"][str(s)][k]["states_median"] if str(s) in a["sizes"] else a["sizes"][s][k]["states_median"]
@@ -83,7 +86,7 @@ def arena(a):
             continue
         style = "-" if k.startswith("dfs") else "--"
         lw = 3 if k == "dfs_network" else 1.8
-        ax.plot(xs, ys, style, marker="o", lw=lw, color=cmap(i), label=ALGOS[k][0])
+        ax.plot(xs, ys, style, marker="o", lw=lw, color=colour.get(k, MUTED), label=ALGOS[k][0], zorder=3 if k == "dfs_network" else 2)
     ax.set_yscale("log")
     ax.set_xticks([int(s) for s in sizes], [f"{s}×{s}" for s in sizes])
     ax.set_ylabel("States explored (median over grids solved or not)")
@@ -110,7 +113,7 @@ def linkedin(b):
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
     ax.set_ylim(0, max(vals) * 1.2)
-    fig.suptitle("Dead ends tried before the answer", x=0.028, ha="left", fontsize=17, color=INK, fontweight="bold")
+    fig.suptitle("Moves tried before finding the answer", x=0.028, ha="left", fontsize=17, color=INK, fontweight="bold")
     ax.set_title(f"Median search nodes, {s}×{s} grids never seen in training", loc="left", color=INK2, fontsize=11)
     fig.tight_layout()
     fig.savefig(OUT / "linkedin.png")

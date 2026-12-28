@@ -46,6 +46,10 @@ def main():
     alive = list(ALGOS)
     res = {"time_limit": a.time, "state_cap": a.cap, "per_size": a.per_size, "sizes": {}}
     ctx = get_context("fork")
+    # Load the ONNX session and the compiled code once, before forking, so the network entry pays only its
+    # steady-state inference time like in a running bot (not the one-off library load).
+    from zipnet.generator import generate
+    run("dfs_network", generate(5, 0))
     for n in range(4, a.max_size + 1):
         if not alive:
             break

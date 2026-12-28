@@ -10,3 +10,4 @@ recordings/
 .pytest_cache/
 *.egg-info/
 models/*.log
+site/

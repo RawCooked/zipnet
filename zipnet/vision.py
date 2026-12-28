@@ -1,7 +1,7 @@
 """The bot's eyes: from a screenshot (pixels only) to a puzzle.
 
 1. Board: the largest connected light region of the screenshot.
-2. Grid size: peaks of the thin grid-line colour along columns and rows.
+2. Grid size: the largest n whose n - 1 evenly spaced grid lines are all visible (grey line or wall).
 3. Walls: thick dark pixels along each inner cell border.
 4. Dots: a dark ring around the cell centre.
 5. Numbers: network no. 2 (models/digits.onnx) reads a crop of every dot.
@@ -54,21 +54,6 @@ def to_array(png_or_array) -> np.ndarray:
     return np.asarray(Image.open(io.BytesIO(png_or_array)).convert("RGB"), np.float32)
 
 
-def _peaks(profile: np.ndarray, thr: float) -> list[float]:
-    on = profile > thr
-    out, i = [], 0
-    while i < len(on):
-        if on[i]:
-            j = i
-            while j < len(on) and on[j]:
-                j += 1
-            out.append((i + j - 1) / 2)
-            i = j
-        else:
-            i += 1
-    return out
-
-
 def find_board(img: np.ndarray) -> Geometry:
     bright = img.min(axis=2)
     light = bright > 200
@@ -87,23 +72,28 @@ def find_board(img: np.ndarray) -> Geometry:
     sub = img[y0:y1, x0:x1]
     m = sub.mean(axis=2)
     sat = sub.max(axis=2) - sub.min(axis=2)
-    line = (m > 200) & (m < 236) & (sat < 40)
-    inner = slice(int(0.02 * H), int(0.98 * H))
-    vx = _peaks(line[inner].mean(axis=0), 0.3)
-    hy = _peaks(line[:, int(0.02 * W):int(0.98 * W)].mean(axis=1), 0.3)
-    # ignore anything hugging the rounded border
-    vx = [x for x in vx if 0.04 * W < x < 0.96 * W]
-    hy = [y for y in hy if 0.04 * H < y < 0.96 * H]
-    cols, rows = len(vx) + 1, len(hy) + 1
+    # A grid line shows either its thin grey colour or, where a wall sits on it, dark wall pixels.
+    on_line = ((m > 200) & (m < 236) & (sat < 40)) | (m < 110)
+    cols = _count(on_line[int(0.02 * H):int(0.98 * H)].mean(axis=0), W)
+    rows = _count(on_line[:, int(0.02 * W):int(0.98 * W)].mean(axis=1), H)
     cs = W / cols
-    if not (4 <= cols <= 12 and 4 <= rows <= 12):
-        raise VisionError(f"implausible grid {rows}x{cols}")
     if abs(H / rows - cs) > 0.06 * cs:
         raise VisionError(f"cells are not square ({W / cols:.1f} x {H / rows:.1f} px)")
-    for k, x in enumerate(vx, 1):
-        if abs(x - k * cs) > 0.12 * cs:
-            raise VisionError("grid lines are not evenly spaced")
     return Geometry(float(x0), float(y0), float(cs), rows, cols)
+
+
+def _count(profile: np.ndarray, length: int, lo: int = 4, hi: int = 12, need: float = 0.6) -> int:
+    """Number of cells along one side: the largest n for which all n - 1 evenly spaced inner lines are there.
+    A stray peak (say the anti-aliased edge of a wall) cannot add a cell, because the other lines of that n
+    would be missing; testing large n first stops n/2 from winning when n fits."""
+    for n in range(hi, lo - 1, -1):
+        ev = []
+        for k in range(1, n):
+            x = int(round(k * length / n))
+            ev.append(profile[max(0, x - 2):x + 3].max())
+        if min(ev) > need:
+            return n
+    raise VisionError("no evenly spaced grid lines found")
 
 
 def _dark(img, xs, ys, thr=110):

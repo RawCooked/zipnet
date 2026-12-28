@@ -102,6 +102,10 @@ class Game {
 }
 
 async function fetchPuzzle(size, seed) {
+  if (window.PUZZLES) {                       // static version: a bundle of pre-generated grids
+    const all = window.PUZZLES[size];
+    return all[Math.floor(Math.random() * all.length)];
+  }
   const u = `/api/new?size=${size}` + (seed !== undefined && seed !== null ? `&seed=${seed}` : "");
   const r = await fetch(u);
   if (!r.ok) throw new Error(await r.text());
@@ -115,7 +119,7 @@ if ($("board") && !window.DUEL) {
   const duelId = Q.get("duel");
   const report = body => duelId && fetch(`/api/duel/${duelId}/bot`, { method: "POST", body: JSON.stringify(body) });
   let lastReport = 0;
-  const game = new Game($("board"), Math.max(300, Math.min(520, (window.innerWidth || 600) - 40)), {
+  const game = window.zipnetGame = new Game($("board"), Math.max(300, Math.min(520, (window.innerWidth || 600) - 40)), {
     onLoad: g => report({ t0: Date.now(), path: [] }),
     onChange: g => {
       $("bt").textContent = `${g.backtracks} backtrack${g.backtracks === 1 ? "" : "s"}`;

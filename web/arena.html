@@ -58,11 +58,13 @@ async function run() {
     return { res, b, stat: d.querySelector(".stat"), dead: [] };
   });
   const id = ++anim;
-  let k = 0, rate = 1;
+  const t0 = performance.now();
+  let k = 0;
   const pathOf = (res, i) => { const p = []; while (i >= 0) { p.push(res.heads[i]); i = res.parents[i]; } return p.reverse(); };
   const frame = () => {
     if (id !== anim) return;
-    k += rate; rate = Math.min(rate * 1.025, 400);
+    const t = (performance.now() - t0) / 1000;      // same pace on every board: ~25 states/s, speeding up
+    k = 25 * (Math.exp(0.9 * t) - 1) / 0.9;
     let busy = false;
     for (const v of views) {
       const n = v.res.heads.length, i = Math.min(Math.floor(k), n) - 1;
