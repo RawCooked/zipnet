@@ -1,0 +1,12 @@
+# Runtime: play, bot, solver, benchmarks. CPU only, no PyTorch needed.
+numpy==2.5.5
+numba==0.68.1
+llvmlite==0.50.0
+scipy==1.18.1
+pillow==13.0.0
+onnxruntime==1.32.0
+ortools==9.15.6755
+protobuf==6.33.6
+playwright==1.66.1
+matplotlib==3.11.2
+pytest==9.2.0

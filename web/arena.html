@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arena · ZipNet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><b>Arena</b></div>
+  <span style="color:var(--muted)">the same grid, explored by 2 to 4 algorithms at the same pace</span>
+  <nav><a href="index.html">Play</a><a href="arena.html">Arena</a><a href="duel.html">Duel</a></nav>
+</header>
+<main style="flex-direction:column">
+  <section class="card" style="width:100%">
+    <div class="bar">
+      <select id="size"><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select>
+      <label style="color:var(--muted)">seed <input id="seed" value="3" size="6" style="background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px"></label>
+      <button id="rnd">Random grid</button>
+      <button id="run" class="primary">Run</button>
+      <span id="msg" class="note" style="margin:0"></span>
+    </div>
+    <div class="bar" id="algos"></div>
+  </section>
+  <div class="grid4" id="boards"></div>
+  <p class="legend">States are expanded at the same rate on every board, so a board that keeps going is doing more work.
+    Each algorithm stops after 5 s or 1,000,000 stored states (DNF). Only the first 6,000 expanded states are replayed.</p>
+</main>
+<script src="board.js"></script>
+<script>
+"use strict";
+const ALGOS = [["bfs", "BFS"], ["dijkstra", "Dijkstra"], ["bellman_ford", "Bellman-Ford"], ["astar_fifo", "A* (ties oldest)"],
+  ["astar_lifo", "A* (ties newest)"], ["astar_deadend_lifo", "A* + dead-end h"], ["dfs", "DFS + backtracking"],
+  ["dfs_prune", "DFS + pruning"], ["dfs_warnsdorff", "DFS + pruning + Warnsdorff"], ["dfs_network", "DFS + pruning + network"]];
+const DEFAULT = ["bfs", "astar_lifo", "dfs", "dfs_network"];
+const $ = id => document.getElementById(id);
+$("algos").innerHTML = ALGOS.map(([k, n]) =>
+  `<label class="chk"><input type="checkbox" value="${k}" ${DEFAULT.includes(k) ? "checked" : ""}> ${n}</label>`).join("");
+$("rnd").onclick = () => { $("seed").value = Math.floor(Math.random() * 1e6); run(); };
+$("run").onclick = run;
+let anim = 0;
+
+async function run() {
+  const algos = [...document.querySelectorAll("#algos input:checked")].map(x => x.value);
+  if (algos.length < 2 || algos.length > 4) { $("msg").textContent = "Pick 2 to 4 algorithms."; return; }
+  $("msg").textContent = "running…";
+  const r = await (await fetch(`/api/arena?size=${$("size").value}&seed=${$("seed").value}&algos=${algos.join(",")}`)).json();
+  if (r.error) { $("msg").textContent = r.error; return; }
+  $("msg").textContent = "";
+  const host = $("boards"); host.innerHTML = "";
+  const views = r.results.map(res => {
+    const d = document.createElement("div"); d.className = "mini";
+    d.innerHTML = `<div class="name">${res.name}</div><canvas></canvas><div class="stat"></div>`;
+    host.appendChild(d);
+    const b = new Board(d.querySelector("canvas"), 260);
+    b.setPuzzle(r.puzzle);
+    return { res, b, stat: d.querySelector(".stat"), dead: [] };
+  });
+  const id = ++anim;
+  let k = 0, rate = 1;
+  const pathOf = (res, i) => { const p = []; while (i >= 0) { p.push(res.heads[i]); i = res.parents[i]; } return p.reverse(); };
+  const frame = () => {
+    if (id !== anim) return;
+    k += rate; rate = Math.min(rate * 1.025, 400);
+    let busy = false;
+    for (const v of views) {
+      const n = v.res.heads.length, i = Math.min(Math.floor(k), n) - 1;
+      if (i < 0) continue;
+      const finished = Math.floor(k) >= n;
+      if (!finished) {
+        busy = true;
+        const p = pathOf(v.res, i);
+        if (v.last && v.last.length > p.length - 1) v.dead.push({ path: v.last, alpha: 0.6 });
+        v.last = p;
+        for (const d of v.dead) d.alpha *= 0.9;
+        v.dead = v.dead.filter(d => d.alpha > 0.04).slice(-40);
+        v.b.search = { path: p, dead: v.dead };
+      } else if (!v.done) {
+        v.done = true; v.b.search = null;
+        if (v.res.status === "solved") v.b.path = v.res.path;
+      }
+      v.b.draw();
+      const shown = Math.min(Math.floor(k), n);
+      const more = v.res.states > n && finished ? ` (replay stops at ${n.toLocaleString()})` : "";
+      const tag = finished ? (v.res.status === "solved" ? "solved" : `<span class="dnf">${v.res.status === "DNF" ? "DNF" : "no solution"}</span>`) : "searching";
+      v.stat.innerHTML = `${shown.toLocaleString()} / ${v.res.states.toLocaleString()} states${more}<br>` +
+        `${tag} · ${v.res.ms.toFixed(1)} ms · peak ${v.res.peak.toLocaleString()} stored`;
+    }
+    if (busy) requestAnimationFrame(frame);
+  };
+  frame();
+}
+run();
+</script>
+</body>
+</html>

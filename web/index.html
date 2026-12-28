@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filament · ZipNet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo"><b>Filament</b></div>
+  <span style="color:var(--muted)">one line, every cell, numbers in order</span>
+  <nav><a href="index.html">Play</a><a href="arena.html">Arena</a><a href="duel.html">Duel</a></nav>
+</header>
+<main>
+  <section class="card">
+    <div class="bar">
+      <select id="size" aria-label="grid size">
+        <option>4</option><option>5</option><option>6</option><option selected>7</option>
+        <option>8</option><option>9</option><option>10</option>
+      </select>
+      <button id="new" class="primary">New grid</button>
+      <button id="undo">Undo</button>
+      <button id="reset">Clear</button>
+      <div class="timer" id="timer">0:00.00</div>
+    </div>
+    <div class="stage">
+      <canvas id="board"></canvas>
+      <div class="win" id="win">
+        <svg class="knot" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#14b8a6"/>
+            <stop offset=".5" stop-color="#a5b4fc"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+          <path d="M20 30 H80 V50 H20 V70 H80" fill="none" stroke="url(#kg)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h2 id="winTitle">Threaded!</h2>
+        <div class="big" id="winTime">0:00.00</div>
+        <div id="winMeta" style="color:#c7d2fe;margin-top:6px"></div>
+        <button id="again" class="primary" style="margin-top:16px">Next grid</button>
+      </div>
+    </div>
+    <div class="meta"><span id="info"></span><span id="bt">0 backtracks</span></div>
+  </section>
+  <aside class="card panel">
+    <h3>Bot pipeline</h3>
+    <ul class="steps" id="steps">
+      <li data-s="see"><span class="n">1</span><div>See<small>screenshot → grid</small></div><span class="t">–</span></li>
+      <li data-s="think"><span class="n">2</span><div>Think<small>network: one pass</small></div><span class="t">–</span></li>
+      <li data-s="search"><span class="n">3</span><div>Search<small>DFS + pruning</small></div><span class="t">–</span></li>
+      <li data-s="play"><span class="n">4</span><div>Play<small>real mouse</small></div><span class="t">–</span></li>
+    </ul>
+    <div class="note" id="note"></div>
+    <div class="legend">
+      <div><span class="sw" style="background:#f59e0b"></span>network: likely edges</div>
+      <div><span class="sw" style="background:#0ea5e9"></span>search: current branch</div>
+      <div><span class="sw" style="background:#ef4444"></span>search: abandoned branch</div>
+    </div>
+    <div class="legend" id="botinfo">Play with the mouse, a finger or the arrow keys. Drag back to undo a step.</div>
+  </aside>
+</main>
+<script src="board.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

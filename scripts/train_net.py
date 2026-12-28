@@ -92,7 +92,7 @@ def main():
     ap.add_argument("--batch", type=int, default=256)
     ap.add_argument("--lr", type=float, default=2e-3)
     ap.add_argument("--ch", type=int, default=64)
-    ap.add_argument("--blocks", type=int, default=10)
+    ap.add_argument("--blocks", type=int, default=12)
     ap.add_argument("--out", default="models/pathnet")
     ap.add_argument("--eval-every", type=int, default=1000)
     a = ap.parse_args()
@@ -136,7 +136,7 @@ def main():
                   f"| {(time.time() - t0) / 60:.1f} min", flush=True)
             if sel < best:
                 best = sel
-                torch.save({"state": net.state_dict(), "ch": a.ch, "blocks": a.blocks, "step": step}, f"{out}.pt")
+                torch.save({"state": net.state_dict(), "ch": a.ch, "blocks": a.blocks, "step": step, "dilations": [1]}, f"{out}.pt")
     Path(f"{out}_log.json").write_text(json.dumps({"params": params, "args": vars(a), "log": log}, indent=1))
     # Export the selected checkpoint to ONNX for CPU inference.
     ck = torch.load(f"{out}.pt", weights_only=True)

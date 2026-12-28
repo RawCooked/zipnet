@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duel · ZipNet</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .vs { display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-start; }
+  .clock { font: 800 34px/1 "DejaVu Sans Mono", monospace; }
+  .who { font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: 13px; }
+  .result { font-size: 18px; font-weight: 700; min-height: 26px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><b>Duel</b></div>
+  <span style="color:var(--muted)">you and ZipNet, same unseen grid, clocks start when it appears</span>
+  <nav><a href="index.html">Play</a><a href="arena.html">Arena</a><a href="duel.html">Duel</a></nav>
+</header>
+<main>
+  <section class="card">
+    <div class="bar">
+      <select id="size"><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option></select>
+      <button id="start" class="primary">Start duel</button>
+      <button id="undo">Undo</button>
+      <span id="status" class="note" style="margin:0"></span>
+    </div>
+    <div class="vs">
+      <div>
+        <div class="bar"><span class="who">You</span><span class="clock" id="hclock" style="margin-left:auto">0:00.00</span></div>
+        <div class="stage"><canvas id="human"></canvas></div>
+        <div class="meta"><span id="hbt">0 backtracks</span></div>
+      </div>
+      <div>
+        <div class="bar"><span class="who">ZipNet bot</span><span class="clock" id="bclock" style="margin-left:auto">0:00.00</span></div>
+        <canvas id="bot"></canvas>
+        <div class="meta"><span id="bstate">waiting</span></div>
+      </div>
+    </div>
+    <div class="result" id="result"></div>
+  </section>
+  <aside class="card panel" style="width:340px">
+    <h3>Your duel times</h3>
+    <div id="stats" class="legend" style="font-size:14px;color:var(--ink)"></div>
+    <canvas id="chart"></canvas>
+    <div class="legend">Stored on this computer in data/human_times.jsonl. The README only quotes times measured here.</div>
+  </aside>
+</main>
+<script>window.DUEL = true;</script>
+<script src="board.js"></script>
+<script src="game.js"></script>
+<script src="duel.js"></script>
+</body>
+</html>

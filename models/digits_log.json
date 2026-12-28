@@ -1,0 +1,5 @@
+{
+ "fonts": 144,
+ "train": 240000,
+ "synthetic_val_acc": 1.0
+}

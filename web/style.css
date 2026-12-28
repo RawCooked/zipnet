@@ -1,0 +1,57 @@
+:root {
+  --bg: #0f1226; --card: #181c38; --card2: #20254a; --ink: #e8eaf6; --muted: #9aa0c3;
+  --teal: #14b8a6; --indigo: #6366f1; --pink: #ec4899; --amber: #f59e0b; --line: #2c3260;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.4 "DejaVu Sans", "Segoe UI", system-ui, sans-serif; }
+a { color: var(--teal); }
+header { display: flex; align-items: center; gap: 14px; padding: 14px 22px; }
+.logo { font-weight: 800; font-size: 22px; letter-spacing: 0.5px; }
+.logo b { background: linear-gradient(90deg, var(--teal), var(--indigo), var(--pink));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+header nav { margin-left: auto; display: flex; gap: 14px; }
+main { display: flex; gap: 22px; padding: 0 22px 22px; flex-wrap: wrap; align-items: flex-start; }
+.card { background: var(--card); border-radius: 18px; padding: 16px; }
+.bar { display: flex; gap: 8px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+button, select { background: var(--card2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 14px; font: inherit; cursor: pointer; }
+button:hover { border-color: var(--indigo); }
+button.primary { background: linear-gradient(90deg, var(--teal), var(--indigo)); border: 0; font-weight: 700; }
+.timer { font: 700 26px/1 "DejaVu Sans Mono", monospace; margin-left: auto; min-width: 110px; text-align: right; }
+.meta { color: var(--muted); font-size: 13px; margin-top: 8px; display: flex; justify-content: space-between; }
+.stage { position: relative; }
+canvas { display: block; touch-action: none; border-radius: 16px; }
+.win { position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 40%, rgba(99,102,241,0.92), rgba(15,18,38,0.96) 70%);
+  border-radius: 16px; flex-direction: column; text-align: center; }
+.win.show { display: flex; animation: pop .35s ease-out; }
+.win h2 { font-size: 34px; margin: 6px 0; }
+.win .big { font: 800 54px/1 "DejaVu Sans Mono", monospace; }
+.win .knot { width: 86px; height: 86px; }
+@keyframes pop { from { transform: scale(.92); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+.panel { width: 300px; }
+.panel h3 { margin: 0 0 10px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+  margin-bottom: 8px; background: var(--card2); opacity: .55; transition: all .2s; }
+.steps li.on { opacity: 1; outline: 2px solid var(--indigo); }
+.steps li.done { opacity: 1; }
+.steps .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--line); font-weight: 700; font-size: 13px; }
+.steps li.done .n { background: var(--teal); }
+.steps .t { margin-left: auto; font-family: "DejaVu Sans Mono", monospace; }
+.steps small { display: block; color: var(--muted); font-size: 12px; }
+.note { color: var(--amber); font-size: 13px; min-height: 18px; margin-top: 6px; }
+.legend { color: var(--muted); font-size: 12px; margin-top: 10px; line-height: 1.6; }
+.sw { display: inline-block; width: 18px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+.grid4 { display: flex; gap: 14px; flex-wrap: wrap; }
+.mini { background: var(--card); border-radius: 16px; padding: 12px; }
+.mini .name { font-weight: 700; margin-bottom: 4px; }
+.mini .stat { color: var(--muted); font-size: 13px; font-family: "DejaVu Sans Mono", monospace; }
+.dnf { color: #f87171; font-weight: 700; }
+label.chk { display: inline-flex; gap: 6px; align-items: center; background: var(--card2); padding: 6px 10px;
+  border-radius: 999px; border: 1px solid var(--line); font-size: 13px; cursor: pointer; }
+table { border-collapse: collapse; font-size: 13px; }
+td, th { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
