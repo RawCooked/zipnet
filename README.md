@@ -17,7 +17,7 @@ python -m zipnet.server              # or play yourself: http://127.0.0.1:8765/
 ```
 
 No GPU needed: both networks run on the CPU with ONNX Runtime, and their weights are in `models/`.
-A 23-second video is in [`docs/demo.mp4`](docs/demo.mp4). A static version, where the network runs in the
+**Paper (3 pages): [`docs/PAPER.pdf`](docs/PAPER.pdf).** A short video is in [`docs/demo.mp4`](docs/demo.mp4). A static version, where the network runs in the
 browser with ONNX Runtime Web, is built by `scripts/build_pages.py` for GitHub Pages.
 
 ## Results
